@@ -16,9 +16,13 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include  # 1. Import include here
+from django.shortcuts import redirect  # Import redirect for the homepage
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    
+    # Automatically redirect the main homepage to your patients section
+    path('', lambda request: redirect('patients/')),  
     
     # 2. Route all requests starting with 'patients/' to your patients app urls.py
     path('patients/', include('patients.urls')),

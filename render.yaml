@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: clinic-patient-system
+    env: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn clinic_project.wsgi:application"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0

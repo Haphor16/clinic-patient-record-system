@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-^*iz7k=e-uf3i7)op60cprvx_lg9h*uc*eb7h5cb)rb3y99o1@
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -126,3 +126,4 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+STATIC_ROOT = 'staticfiles'

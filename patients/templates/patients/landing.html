@@ -1,0 +1,47 @@
+{% extends 'patients/base.html' %}
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center align-items-center" style="min-height: 80vh;">
+        <div class="col-md-5">
+            
+            <!-- Brighter Welcome Header Section -->
+            <div class="text-center mb-4">
+                <i class="fa-solid fa-hospital-user text-primary fa-4x mb-3"></i>
+                <h1 class="fw-bold text-white">Welcome</h1>
+                <p class="text-light fs-5">Please enter your ID and password to access the portal.</p>
+            </div>
+
+            <!-- Login Card -->
+            <div class="card shadow-lg border-0 rounded-4 bg-white">
+                <div class="card-body p-4 p-sm-5">
+                    
+                    <form method="POST">
+                        {% csrf_token %}
+                        
+                        <!-- ID Field -->
+                        <div class="mb-3">
+                            <label for="staff_id" class="form-label fw-bold text-dark">Staff ID</label>
+                            <input type="text" name="staff_id" id="staff_id" class="form-control form-control-lg" placeholder="Enter your ID" required autofocus>
+                        </div>
+                        
+                        <!-- Password Field -->
+                        <div class="mb-4">
+                            <label for="password" class="form-label fw-bold text-dark">Password</label>
+                            <input type="password" name="password" id="password" class="form-control form-control-lg" placeholder="Enter your password" required>
+                        </div>
+
+                        <!-- Login Button -->
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold shadow-sm">
+                                <i class="fa-solid fa-right-to-bracket me-2"></i> Login
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

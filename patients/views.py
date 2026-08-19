@@ -35,3 +35,13 @@ def patient_delete(request, pk):
         patient.delete()
         return redirect('patient_list')
     return render(request, 'patients/patient_confirm_delete.html', {'patient': patient})
+
+def landing_page(request):
+    """Displays a welcome landing page and saves the entered ID to the session."""
+    if request.method == 'POST':
+        staff_id = request.POST.get('staff_id')
+        if staff_id:
+            # Optionally save their ID in the session to display "Welcome, [ID]" later
+            request.session['staff_id'] = staff_id
+        return redirect('patient_list')
+    return render(request, 'patients/landing.html')
